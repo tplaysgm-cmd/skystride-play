@@ -15,8 +15,9 @@ h1{margin:0;font-size:34px;letter-spacing:7px;font-weight:800}
 #w{width:min(320px,80vw);height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}#b{height:100%;width:0;background:#5af0ff;border-radius:3px}
 #r{font-size:14px;color:#ffd23f;font-weight:700}#a{display:none;border:0;border-radius:10px;padding:13px 24px;font:700 16px system-ui,sans-serif;background:#5af0ff;color:#0a1226;min-height:44px}
 small{opacity:.55;font-size:12.5px;line-height:1.4;max-width:440px}
+#app{display:none;border-radius:10px;padding:15px 30px;font-weight:800;font-size:18px;color:#0a1226;background:#5af0ff;text-decoration:none}#here{display:none;border:1.5px solid rgba(255,255,255,.35);border-radius:10px;padding:12px 22px;font:700 15px system-ui,sans-serif;color:#eef3ff;background:none}
 #apk{display:none;border:1.5px solid rgba(255,255,255,.35);border-radius:10px;padding:12px 22px;font-weight:700;font-size:15px;color:#eef3ff;text-decoration:none}
-</style></head><body><main><h1>SKYSTRIDE</h1><div id="r"></div><div id="w"><div id="b"></div></div><div id="t" role="status">Looking for the newest version</div><button id="a">Try again</button><a id="apk" href="Skystride.apk" download>Get the Android app</a><small>The game is about 7 MB. Turn your phone sideways. Sound starts with your first touch. <a href="about.html" style="color:inherit">About the game</a></small></main>
+</style></head><body><main><h1>SKYSTRIDE</h1><div id="r"></div><div id="w"><div id="b"></div></div><div id="t" role="status">Looking for the newest version</div><button id="a">Try again</button><a id="app" href="#">Open in the app</a><button id="here">Play in the browser</button><a id="apk" href="Skystride.apk" download>Get the Android app</a><small>The game is about 7 MB. Turn your phone sideways. Sound starts with your first touch. <a href="about.html" style="color:inherit">About the game</a></small></main>
 <script>
 // Start page of Skystride for GitHub Pages. Reads version.json, fetches the packed game that lies beside it, checks its fingerprint, unpacks it and starts it in this same page,
 // so the address stays the same: saved suits and a room code (#room=CODE) stay with it. Loads nothing from anywhere else.
@@ -56,5 +57,9 @@ async function go(){try{say('Looking for the newest version');bar(2);var c=await
   if(c)try{var K=await c.keys();for(var i=0;i<K.length;i++)if(!K[i].url.endsWith('/'+v.file))await c.delete(K[i]);if(!await c.match(v.file))await c.put(v.file,new Response(u));await c.put('version.json',new Response(t))}catch(e){}
   var h=new TextDecoder().decode(g);say('Starting');bar(100);await new Promise(function(k){setTimeout(k,60)});document.open();document.write(h);document.close()
  }catch(e){if(window.console)console.warn(e.plain||e);fail(e&&e.plain||'The game could not be loaded. Check the internet and try again.')}}
-go()})();
+// a link to a room on an Android phone: Instagram and others open it in their own small browser, so offer the app first. Only the tap opens it
+if(m&&/Android/.test(navigator.userAgent)){var A=$('app'),H=$('here');say('Tap to join in the Skystride app');$('w').style.display='none';A.style.display=H.style.display='block';
+ A.href='intent://room/'+m[1].replace(/[^0-9A-Za-z]/g,'')+'#Intent;scheme=skystride;package=com.tplaysgm.skystride;S.browser_fallback_url='+encodeURIComponent(location.origin+location.pathname+'Skystride.apk')+';end';
+ H.onclick=function(){A.style.display=H.style.display='none';$('w').style.display='';go()}}
+else go()})();
 </script></body></html>

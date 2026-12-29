@@ -1,0 +1,14 @@
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "com.tplaysgm.skystride",
+   "sha256_cert_fingerprints": [
+    "34:E5:5E:AB:FD:CF:F4:07:AB:17:FC:F9:A2:82:52:33:56:17:A1:9B:3B:DA:4C:94:16:88:EE:BA:B9:11:4B:FC"
+   ]
+  }
+ }
+]
