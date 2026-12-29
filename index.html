@@ -12,13 +12,15 @@ h1{margin:0;font-size:34px;letter-spacing:7px;font-weight:800}
 #w{width:min(320px,80vw);height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}#b{height:100%;width:0;background:#5af0ff;border-radius:3px}
 #r{font-size:14px;color:#ffd23f;font-weight:700}#a{display:none;border:0;border-radius:10px;padding:13px 24px;font:700 16px system-ui,sans-serif;background:#5af0ff;color:#0a1226;min-height:44px}
 small{opacity:.55;font-size:12.5px;line-height:1.4;max-width:440px}
-</style></head><body><main><h1>SKYSTRIDE</h1><div id="r"></div><div id="w"><div id="b"></div></div><div id="t" role="status">Looking for the newest version</div><button id="a">Try again</button><small>The game is about 7 MB. Turn your phone sideways. Sound starts with your first touch.</small></main>
+#apk{display:none;border:1.5px solid rgba(255,255,255,.35);border-radius:10px;padding:12px 22px;font-weight:700;font-size:15px;color:#eef3ff;text-decoration:none}
+</style></head><body><main><h1>SKYSTRIDE</h1><div id="r"></div><div id="w"><div id="b"></div></div><div id="t" role="status">Looking for the newest version</div><button id="a">Try again</button><a id="apk" href="Skystride.apk" download>Get the Android app</a><small>The game is about 7 MB. Turn your phone sideways. Sound starts with your first touch.</small></main>
 <script>
 // Start page of Skystride for GitHub Pages. Reads version.json, fetches the packed game that lies beside it, checks its fingerprint, unpacks it and starts it in this same page,
 // so the address stays the same: saved suits and a room code (#room=CODE) stay with it. Loads nothing from anywhere else.
 (function(){'use strict';
 var $=function(i){return document.getElementById(i)},say=function(t){$('t').textContent=t},bar=function(p){$('b').style.width=Math.max(0,Math.min(100,p)).toFixed(1)+'%'};
 var m=/[#&]room=([0-9A-Za-z-]{6,8})/.exec(location.hash||'');if(m)$('r').textContent='Room '+m[1].toUpperCase()+' is waiting for you';
+if(/Android/.test(navigator.userAgent))$('apk').style.display='block';
 $('a').onclick=function(){$('a').style.display='none';go()};
 function fail(t){say(t);bar(0);$('a').style.display='block'}
 function Oops(t){this.plain=t}
