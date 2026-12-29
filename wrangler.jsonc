@@ -1,0 +1,8 @@
+{
+  // Skystride: the page is served as it lies here, /api/suit is answered by worker/index.js
+  "name": "skystride",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "ai": { "binding": "AI" }
+}
